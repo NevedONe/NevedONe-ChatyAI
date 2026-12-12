@@ -1,0 +1,17 @@
+{
+  "name": "ChatyAI – Deine KI. Deine Welt.",
+  "short_name": "ChatyAI",
+  "description": "Deine persönliche KI-Plattform: Chat, Bilder, Recherche, Gaming und mehr.",
+  "start_url": "/#/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07070c",
+  "theme_color": "#0c0c14",
+  "lang": "de",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
