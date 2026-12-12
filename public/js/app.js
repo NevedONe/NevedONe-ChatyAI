@@ -7,9 +7,10 @@ import { renderCoding, renderGaming, renderResearch, renderFiles } from './views
 import { renderImages, renderVoice } from './views/media.js';
 import { renderProfile, renderSettings, renderAdmin, renderChats } from './views/account.js';
 
-export function logoSVG(size = 34) {
-  return `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><path d="M32 6C17 6 6 16 6 29c0 7 3 13 9 17l-3 10 12-6c3 1 5 1 8 1 15 0 26-10 26-22S47 6 32 6z" fill="url(#lg${size})"/><circle cx="22" cy="29" r="4" fill="#fff"/><circle cx="32" cy="29" r="4" fill="#fff"/><circle cx="42" cy="29" r="4" fill="#fff"/></svg>`;
+export function crownSVG(size = 34) {
+  return `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cg${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M6 18 L16 34 L32 10 L48 34 L58 18 L52 50 L12 50 Z" fill="url(#cg${size})" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6" cy="15" r="3.4" fill="#e9d5ff"/><circle cx="32" cy="7" r="3.4" fill="#e9d5ff"/><circle cx="58" cy="15" r="3.4" fill="#e9d5ff"/></svg>`;
 }
+export const logoSVG = crownSVG;
 
 const ROUTES = {
   login: { render: renderAuth, public: true, title: 'Anmelden' },
@@ -31,16 +32,16 @@ const ROUTES = {
 };
 
 const NAV = [
-  { sep: 'Bereiche' },
-  { route: 'dashboard', label: 'Dashboard', ico: '🏠' },
-  { route: 'chat', label: 'Neuer Chat', ico: '💬' },
+  { sep: 'Menü' },
+  { route: 'dashboard', label: 'Start', ico: '🏠' },
+  { route: 'chat', label: 'Chat', ico: '💬' },
   { route: 'chats', label: 'Meine Chats', ico: '🗂️' },
-  { sep: 'Werkzeuge' },
-  { route: 'coding', label: 'Coding', ico: '💻' },
-  { route: 'gaming', label: 'Gaming', ico: '🎮' },
+  { sep: 'Entdecken' },
+  { route: 'coding', label: 'Projekte', ico: '💻' },
+  { route: 'images', label: 'Galerie', ico: '🎨' },
   { route: 'research', label: 'Recherche', ico: '🌐' },
+  { route: 'gaming', label: 'Gaming', ico: '🎮' },
   { route: 'files', label: 'Dateien', ico: '📁' },
-  { route: 'images', label: 'Bilder', ico: '🎨' },
   { route: 'voice', label: 'Sprachmodus', ico: '🎙️' },
   { sep: 'Konto' },
   { route: 'profile', label: 'Profil', ico: '👤' },
@@ -71,7 +72,7 @@ function renderShell(routeName, params) {
       <nav class="sidebar-nav" aria-label="Hauptnavigation">
         ${NAV.map((n) => n.sep
           ? `<div class="nav-sep">${n.sep}</div>`
-          : (n.adminOnly && !isAdmin ? '' : `<div class="nav-item${routeName === n.route ? ' active' : ''}" data-nav="${n.route}" tabindex="0" role="link" aria-label="${n.label}"><span class="ico">${n.ico}</span>${n.label}</div>`)).join('')}
+          : (n.adminOnly && !isAdmin ? '' : `<div class="nav-item${routeName === n.route ? ' active' : ''}" data-nav="${n.route}" tabindex="0" role="link" aria-label="${n.label}"><span class="ico-badge">${n.ico}</span>${n.label}</div>`)).join('')}
       </nav>
       <div class="sidebar-foot">
         <div class="user-chip" data-nav="profile" title="Profil öffnen">

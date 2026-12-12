@@ -60,25 +60,38 @@ async function chatCompletion(messages, model, opts = {}) {
   };
   if (opts.temperature != null) body.temperature = opts.temperature;
   if (opts.max_tokens) body.max_tokens = opts.max_tokens;
-  const r = await fetch(upstreamUrl(), {
-    method: 'POST',
-    headers: headers(true),
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(opts.stream ? 180000 : 90000),
-  });
-  if (!r.ok) {
-    const text = await r.text().catch(() => '');
-    let msg = `KI-API-Fehler (HTTP ${r.status}): ${text.slice(0, 300)}`;
-    if (r.status === 402 || /FREE_LIMIT|rate.?limit/i.test(text)) {
-      msg = 'Kostenloses API-Limit erreicht – bitte ca. 45 Sekunden warten und erneut senden (oder einen eigenen API-Schlüssel in der .env hinterlegen).';
-    } else if (r.status === 429) {
-      msg = 'Zu viele Anfragen – bitte kurz warten und erneut versuchen.';
+  let r;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    r = await fetch(upstreamUrl(), {
+      method: 'POST',
+      headers: headers(true),
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(opts.stream ? 180000 : 90000),
+    });
+    if (r.ok) break;
+    const probe = await r.text().catch(() => '');
+    if ((r.status === 402 || r.status === 429) && attempt === 0) {
+      await new Promise((res) => setTimeout(res, 47000));
+      continue;
     }
-    const err = new Error(msg);
-    err.status = r.status;
-    throw err;
+    return finalizeError(r.status, probe);
+  }
+  if (!r.ok) {
+    return finalizeError(r.status, '');
   }
   return r;
+}
+
+function finalizeError(status, text) {
+  let msg = `KI-API-Fehler (HTTP ${status}): ${String(text).slice(0, 300)}`;
+  if (status === 402 || /FREE_LIMIT|rate.?limit/i.test(text)) {
+    msg = 'Kostenloses API-Limit erreicht – bitte ca. 45 Sekunden warten und erneut senden (oder einen eigenen API-Schlüssel in der .env hinterlegen).';
+  } else if (status === 429) {
+    msg = 'Zu viele Anfragen – bitte kurz warten und erneut versuchen.';
+  }
+  const err = new Error(msg);
+  err.status = status;
+  throw err;
 }
 
 async function generateImageUrl(prompt, size = '1024x1024', seed) {
@@ -98,7 +111,7 @@ async function generateImageUrl(prompt, size = '1024x1024', seed) {
 async function fetchImage(url) {
   let r = await fetch(url, { signal: AbortSignal.timeout(120000) });
   if (r.status === 402 || r.status === 429 || r.status >= 500) {
-    await new Promise((res) => setTimeout(res, 20000));
+    await new Promise((res) => setTimeout(res, 47000));
     r = await fetch(url, { signal: AbortSignal.timeout(120000) });
   }
   if (!r.ok) {

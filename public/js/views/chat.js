@@ -60,6 +60,12 @@ export async function mountChat(el, opts = {}) {
   const sendBtn = el.querySelector('#send-btn');
   const modelSelect = el.querySelector('#model-select');
 
+  const pending = sessionStorage.getItem('chatyai-pending');
+  if (pending && !chatId) {
+    sessionStorage.removeItem('chatyai-pending');
+    setTimeout(() => send(pending), 400);
+  }
+
   // --- Modelle ---
   async function loadModels() {
     if (!state.models.length) {
