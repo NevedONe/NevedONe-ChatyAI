@@ -16,6 +16,14 @@ npm start
 # → http://localhost:3000 öffnen
 ```
 
+## 🌍 Online hosting (kostenlos, Render.com)
+
+1. Kostenlos auf [render.com](https://render.com) registrieren („Sign up with GitHub")
+2. Dashboard → **New +** → **Blueprint** → Repo `NevedONe/NevedONe-ChatyAI` auswählen → **Apply**
+3. Nach ~5 Minuten ist ChatyAI online unter `https://chatyai-xxxx.onrender.com`
+
+Hinweise zum kostenlosen Tarif: Die App schläft nach 15 Minuten Inaktivität (erster Aufruf dauert dann ~1 Minute), und die Datenbank wird bei Neustarts zurückgesetzt. Für unbegrenzte KI-Antworten den `AI_API_KEY` als Umgebungsvariable setzen.
+
 Der **erste registrierte Account wird automatisch Administrator**. Alternativ: `ADMIN_EMAILS=deine@mail.de` in der `.env` setzen.
 
 ## 🔑 API einrichten (optional)

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chatyai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_EMAILS
+        sync: false
